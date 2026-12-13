@@ -1,5 +1,6 @@
 "use client";
 import Head from "../extras/head";
+import { CONTACT } from "@/lib/constants";
 
 export default function Home() {
   return (
@@ -40,10 +41,10 @@ export default function Home() {
                 &quot;
                 <a
                   target="_blank"
-                  href="https://github.com/qudusayo"
+                  href={CONTACT.GITHUB}
                   rel="noreferrer"
                 >
-                  https://github.com/qudusayo
+                  {CONTACT.GITHUB}
                 </a>
                 &quot;
               </span>

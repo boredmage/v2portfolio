@@ -10,8 +10,10 @@ const CONTACT = {
   EMAIL: "hello@qudusayo.pro",
   PHONE: "+2347016412041",
   LINKEDIN: "https://www.linkedin.com/in/qudusayo/",
-  X: "https://twitter.com/qudusayo",
-  GITHUB: "https://github.com/qudusayo",
+  X: "https://x.com/overboredmage",
+  X_HANDLE: "@overboredmage",
+  GITHUB: "https://github.com/boredmage",
+  GITHUB_HANDLE: "@boredmage",
 
   OTHERS: [
     {

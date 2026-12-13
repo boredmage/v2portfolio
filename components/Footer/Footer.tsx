@@ -38,7 +38,9 @@ export default function Footer() {
           title="Qudusayo Github profile"
           className="flex items-center justify-center p-4"
         >
-          <span className="mr-2 hidden md:block">@qudusayo</span>
+          <span className="mr-2 hidden md:block">
+            {CONTACT.GITHUB_HANDLE}
+          </span>
           <RiGithubFill fill="#607B96" size={25} />
         </a>
       </div>

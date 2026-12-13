@@ -1,3 +1,5 @@
+import { CONTACT } from "@/lib/constants";
+
 export default function DefaultTags({
   defaultCard = true,
 }: {
@@ -43,8 +45,8 @@ export default function DefaultTags({
           />
         </>
       ) : null}
-      <meta name="twitter:creator" content="@qudusayo" />
-      <meta name="twitter:site" content="@qudusayo" />
+      <meta name="twitter:creator" content={CONTACT.X_HANDLE} />
+      <meta name="twitter:site" content={CONTACT.X_HANDLE} />
     </>
   );
 }
