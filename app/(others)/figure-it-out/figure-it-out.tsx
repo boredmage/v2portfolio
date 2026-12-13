@@ -19,13 +19,22 @@ type Entries = {
 
 const EMPTY_ENTRIES: Entries = { concept: "", why: "", name: "", email: "" };
 
-const STAGES = [
+// The section's name, kept on one line so it never breaks at its hyphen.
+const FiguredOut = () => (
+  <span className="whitespace-nowrap">figured-out</span>
+);
+
+const STAGES: { name: string; text: React.ReactNode }[] = [
   { name: "send", text: "your concept lands in my inbox." },
   { name: "pick", text: "I choose some. no promises on which." },
   { name: "learn", text: "I go down the rabbit hole." },
   {
     name: "explain",
-    text: "I share it in plain words. it lands in figured-out.",
+    text: (
+      <>
+        I share it publicly, in plain words. it lands in <FiguredOut />.
+      </>
+    ),
   },
 ];
 
@@ -201,15 +210,8 @@ export default function FigureItOut({ formId }: { formId: string }) {
             <h1 className="mt-2 text-4xl leading-tight text-balance text-theme-heading-foreground">
               {FIGURE_IT_OUT.TITLE}
             </h1>
-            <p className="mt-3 flex gap-[1ch] text-indigo-400">
-              <span>&gt;</span>
-              <span>
-                {FIGURE_IT_OUT.TAGLINE.map((line) => (
-                  <span key={line} className="block text-pretty">
-                    {line}
-                  </span>
-                ))}
-              </span>
+            <p className="mt-3 text-indigo-400">
+              &gt; {FIGURE_IT_OUT.TAGLINE}
             </p>
 
             <div className="mt-8 flex flex-col gap-4 leading-relaxed md:text-sm md:leading-relaxed">
@@ -224,6 +226,10 @@ export default function FigureItOut({ formId }: { formId: string }) {
                 I&apos;ll pick some of them and go learn how they actually
                 work. I&apos;ll share what I found in a way that hopefully
                 makes it click for you too.
+              </p>
+              <p>
+                The ones I pick get explained publicly, in the <FiguredOut />{" "}
+                section of this page.
               </p>
               <p>
                 It doesn&apos;t have to be technical. If it&apos;s worth
@@ -249,9 +255,11 @@ export default function FigureItOut({ formId }: { formId: string }) {
                   is in the pile.
                 </p>
                 <p className="mt-2 leading-relaxed">
+                  If I pick it, the explanation gets published on this page
+                  under <FiguredOut />
                   {entries.email.trim()
-                    ? "If I pick it, I'll email you when the explanation is up."
-                    : "If I pick it, the explanation will show up on this page under figured-out."}
+                    ? ", and I'll email you when it's up."
+                    : "."}
                 </p>
                 <button
                   type="button"
@@ -325,7 +333,8 @@ export default function FigureItOut({ formId }: { formId: string }) {
                   <label htmlFor="email" className="mb-2 block text-white">
                     _email:{" "}
                     <span className={cn("text-sm", comment)}>
-                      {`//`} optional, so I can send you the explanation
+                      {`//`} optional, if you&apos;d like me to notify you
+                      when it&apos;s published
                     </span>
                   </label>
                   <input
@@ -416,7 +425,7 @@ const Terminal = ({ entries, status }: { entries: Entries; status: Status }) => 
   const sent = status === "sent";
   const current = sent ? 1 : 0;
 
-  const sendText: Record<Status, string> = {
+  const sendText: Record<Status, React.ReactNode> = {
     idle: STAGES[0].text,
     sending: "sending...",
     sent: "received. it's in my inbox.",

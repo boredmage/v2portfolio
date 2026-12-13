@@ -44,7 +44,7 @@ const ERROR_TEXT = `███████╗ ██████╗  ████
 const FIGURE_IT_OUT: {
   KICKER: string;
   TITLE: string;
-  TAGLINE: string[];
+  TAGLINE: string;
   DESCRIPTION: string;
   EXAMPLES: string[];
   FIGURED_OUT: { title: string; href: string }[];
@@ -53,11 +53,7 @@ const FIGURE_IT_OUT: {
   // social tags are built from the same strings.
   KICKER: "open invitation",
   TITLE: "Let's figure it out.",
-  // One sentence per line: the hero and the share image stack them.
-  TAGLINE: [
-    "you bring the concept.",
-    "I make it easier for you to understand.",
-  ],
+  TAGLINE: "you bring the concept. I do the homework.",
   DESCRIPTION:
     "Send me a concept you find boring or hard to understand. I'll pick some, learn how they work, and explain them back in plain words.",
   // Example concepts that rotate through the placeholder of the concept
