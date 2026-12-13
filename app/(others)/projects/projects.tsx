@@ -4,12 +4,23 @@ import BoxLayout from "@/layout/BoxLayout/BoxLayout";
 import React, { useEffect, useState, Children } from "react";
 import { SiNextdotjs, SiTypescript, SiReact, SiEthereum } from "react-icons/si";
 import { RiRobot2Fill } from "react-icons/ri";
+import { TbBrandReactNative } from "react-icons/tb";
 import Card from "@/components/Card/Card";
 
 // import projects from "@/app/(others)/projects/projects";
 import Sidebar from "@/components/Sidebar/Sidebar";
 import { ProjectTypes } from "@/types";
 import Head from "@/extras/head";
+
+// Sidebar filter name -> the tag used in Contentful's `categories` field.
+const CATEGORY_TAGS: Record<string, string> = {
+  AI: "ai",
+  Blockchain: "blockchain",
+  NextJs: "nextjs",
+  React: "reactjs",
+  "React Native": "react-native",
+  Typescript: "typescript",
+};
 
 export default function Projects({ projects }: { projects: ProjectTypes[] }) {
   const [filters, setFilters] = useState<string[]>([]);
@@ -29,7 +40,9 @@ export default function Projects({ projects }: { projects: ProjectTypes[] }) {
     if (filters.length) {
       setFilteredList(
         projects.filter((project) =>
-          filters.some((filter) => project.category.includes(filter))
+          filters.some((filter) =>
+            project.category.includes(CATEGORY_TAGS[filter])
+          )
         )
       );
     } else {
@@ -69,6 +82,10 @@ export default function Projects({ projects }: { projects: ProjectTypes[] }) {
                     {
                       icon: <SiReact size={20} />,
                       name: "React",
+                    },
+                    {
+                      icon: <TbBrandReactNative size={20} />,
+                      name: "React Native",
                     },
 
                     {

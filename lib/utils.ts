@@ -23,7 +23,8 @@ export function simplifyContentfulResponse(response: any) {
       githubUrl,
       previewImg: imageUrl,
       description: description,
-      category: categories,
+      // Contentful omits the field on entries with no categories set.
+      category: categories ?? [],
     };
   });
 }
