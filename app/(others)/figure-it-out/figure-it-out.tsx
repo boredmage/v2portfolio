@@ -201,8 +201,15 @@ export default function FigureItOut({ formId }: { formId: string }) {
             <h1 className="mt-2 text-4xl leading-tight text-balance text-theme-heading-foreground">
               {FIGURE_IT_OUT.TITLE}
             </h1>
-            <p className="mt-3 text-indigo-400">
-              &gt; {FIGURE_IT_OUT.TAGLINE}
+            <p className="mt-3 flex gap-[1ch] text-indigo-400">
+              <span>&gt;</span>
+              <span>
+                {FIGURE_IT_OUT.TAGLINE.map((line) => (
+                  <span key={line} className="block text-pretty">
+                    {line}
+                  </span>
+                ))}
+              </span>
             </p>
 
             <div className="mt-8 flex flex-col gap-4 leading-relaxed md:text-sm md:leading-relaxed">

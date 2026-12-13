@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { FIGURE_IT_OUT } from "@/lib/constants";
 
 // The image shown when /figure-it-out is shared: the hero of the page.
-export const alt = `${FIGURE_IT_OUT.TITLE} ${FIGURE_IT_OUT.TAGLINE}`;
+export const alt = `${FIGURE_IT_OUT.TITLE} ${FIGURE_IT_OUT.TAGLINE.join(" ")}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 // Render once at build time. Without this the image is generated per request.
@@ -43,8 +43,22 @@ export default function Image() {
         >
           {FIGURE_IT_OUT.TITLE}
         </div>
-        <div style={{ marginTop: 27, fontSize: 36, color: "#7c86ff" }}>
-          {`> ${FIGURE_IT_OUT.TAGLINE}`}
+        <div
+          style={{
+            marginTop: 27,
+            display: "flex",
+            flexDirection: "column",
+            fontSize: 36,
+            lineHeight: 1.45,
+            color: "#7c86ff",
+          }}
+        >
+          {FIGURE_IT_OUT.TAGLINE.map((line, index) => (
+            // Lines after the first are indented to sit under the text, not the ">".
+            <div key={line} style={{ whiteSpace: "pre" }}>
+              {`${index === 0 ? ">" : " "} ${line}`}
+            </div>
+          ))}
         </div>
       </div>
     ),
