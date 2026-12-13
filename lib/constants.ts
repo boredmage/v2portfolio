@@ -32,6 +32,13 @@ const NOT_FOUND_TEXT = `██╗  ██╗ ██████╗ ██╗  �
      ██║╚██████╔╝     ██║
      ╚═╝ ╚═════╝      ╚═╝`;
 
+const ERROR_TEXT = `███████╗ ██████╗  ██████╗
+██╔════╝██╔═████╗██╔═████╗
+███████╗██║██╔██║██║██╔██║
+╚════██║████╔╝██║████╔╝██║
+███████║╚██████╔╝╚██████╔╝
+╚══════╝ ╚═════╝  ╚═════╝`;
+
 const FIGURE_IT_OUT: {
   KICKER: string;
   TITLE: string;
@@ -64,4 +71,10 @@ const FIGURE_IT_OUT: {
   FIGURED_OUT: [],
 };
 
-export { ABOUT_ME_TEXT, CONTACT, FIGURE_IT_OUT, NOT_FOUND_TEXT };
+export {
+  ABOUT_ME_TEXT,
+  CONTACT,
+  ERROR_TEXT,
+  FIGURE_IT_OUT,
+  NOT_FOUND_TEXT,
+};

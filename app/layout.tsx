@@ -1,14 +1,7 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
-
-import { Fira_Code } from 'next/font/google'
-
-const firaCode = Fira_Code({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-fira-code',
-})
+import { firaCode } from "./fonts";
 
 export default function RootLayout({
   children,
