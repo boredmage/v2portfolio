@@ -73,6 +73,13 @@ export default function Navbar() {
           </li>
           <li
             className={
+              route === "/figure-it-out" ? styles.activeRoute : styles.link
+            }
+          >
+            <Link href={"/figure-it-out"}>_figure-it-out</Link>
+          </li>
+          <li
+            className={
               route === "/contact-me" ? styles.activeRoute : styles.link
             }
           >

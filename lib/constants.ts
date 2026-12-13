@@ -32,4 +32,36 @@ const NOT_FOUND_TEXT = `██╗  ██╗ ██████╗ ██╗  �
      ██║╚██████╔╝     ██║
      ╚═╝ ╚═════╝      ╚═╝`;
 
-export { ABOUT_ME_TEXT, CONTACT, NOT_FOUND_TEXT };
+const FIGURE_IT_OUT: {
+  KICKER: string;
+  TITLE: string;
+  TAGLINE: string;
+  DESCRIPTION: string;
+  EXAMPLES: string[];
+  FIGURED_OUT: { title: string; href: string }[];
+} = {
+  // The hero of the page. The share image (opengraph-image.tsx) and the
+  // social tags are built from the same strings.
+  KICKER: "open invitation",
+  TITLE: "Let's figure it out.",
+  TAGLINE: "you bring the concept. I do the homework.",
+  DESCRIPTION:
+    "Send me a concept you find boring or hard to understand. I'll pick some, learn how they work, and explain them back in plain words.",
+  // Example concepts that rotate through the placeholder of the concept
+  // field. Mostly everyday ones, so non-technical visitors feel invited.
+  EXAMPLES: [
+    "why do we dream?",
+    "why does inflation happen?",
+    "how do planes stay in the air?",
+    "what is blockchain, really?",
+    "how do vaccines train the immune system?",
+    "how does compound interest work?",
+    "how does the internet actually work?",
+    "why is the sky blue?",
+  ],
+  // Published explanations, newest first. Add one here when it goes live:
+  // { title: "tcp-congestion-control", href: "/somewhere-or-https://..." }
+  FIGURED_OUT: [],
+};
+
+export { ABOUT_ME_TEXT, CONTACT, FIGURE_IT_OUT, NOT_FOUND_TEXT };
